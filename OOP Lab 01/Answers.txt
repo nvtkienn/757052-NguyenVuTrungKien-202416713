@@ -1,0 +1,6 @@
+Question 6.1: 
+- What happens if users choose “Cancel”? 
+- How to customize the options to users, e.g. only two options: “Yes” and “No”, OR “I do” and “I don’t”.  
+Answer:
+- If a user clicks Cancel in a JOptionPane, the method will return JOptionPane.CANCEL_OPTION, and the program will determine what to do. It can stop the action, exit, or ignore input depending on how the program handles it.
+- We can customize button labels using JOptionPane.showOptionDialog, where we pass our own options (For example: "I do" and "I don't") instead of the default Yes/No/Cancel. 
