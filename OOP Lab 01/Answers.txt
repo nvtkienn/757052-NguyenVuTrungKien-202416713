@@ -2,5 +2,8 @@ Question 6.1:
 - What happens if users choose “Cancel”? 
 - How to customize the options to users, e.g. only two options: “Yes” and “No”, OR “I do” and “I don’t”.  
 Answer:
-- If a user clicks Cancel in a JOptionPane, the method will return JOptionPane.CANCEL_OPTION, and the program will determine what to do. It can stop the action, exit, or ignore input depending on how the program handles it.
+- If a user clicks "Cancel", the subsequent pop-up window will display the message "You've chosen No."
 - We can customize button labels using JOptionPane.showOptionDialog, where we pass our own options (For example: "I do" and "I don't") instead of the default Yes/No/Cancel. 
++ First, define the array of options: String[] options = {"I do", "I don't"} 
++ Second, call JoptionPane.showOptionDialog and set the default selection to the first item (options[0]). Store the resulting index in a variable (for example: "choice").
++ Finally, check the value of the choice variable: If choice equals 0, display a message box showing "I do" If choice equals 1, display a message box showing "I don't". In all other cases, display the message "Dialog closed."
