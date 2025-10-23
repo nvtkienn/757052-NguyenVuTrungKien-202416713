@@ -104,7 +104,6 @@ public class Cart {
         System.out.println("***********************CART***********************");
         System.out.println("Ordered Items:");
         for (int i = 0; i < qtyOrdered; i++) {
-            // This line automatically calls the .toString() method of itemsOrdered[i]
             System.out.println((i + 1) + ". " + itemsOrdered[i]); 
         }
         if (qtyOrdered == 0) {

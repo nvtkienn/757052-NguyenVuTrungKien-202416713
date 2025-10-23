@@ -70,7 +70,6 @@ public class DigitalVideoDisc {
 	}
 	@Override
     public String toString() {
-        // Use "N/A" (Not Available) if a field wasn't initialized
         String categoryStr = (this.category != null) ? this.category : "N/A";
         String directorStr = (this.director != null) ? this.director : "N/A";
         String lengthStr = (this.length > 0) ? String.valueOf(this.length) : "N/A";
