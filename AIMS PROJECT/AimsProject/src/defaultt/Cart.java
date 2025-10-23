@@ -112,4 +112,31 @@ public class Cart {
         System.out.println("Total cost: " + totalCost() + "$");
         System.out.println("***************************************************");
     }
+    public void searchByID(String id) {
+        boolean found = false;
+        for (int i = 0; i < qtyOrdered; i++) {
+            if (itemsOrdered[i].getId().equals(id)) {
+                System.out.println("Found match by ID:");
+                System.out.println(itemsOrdered[i].toString());
+                found = true;
+                break; 
+            }
+        }
+        if (!found) {
+            System.out.println("No DVD found with ID: " + id);
+        }
+    }
+    public void searchByTitle(String title) {
+        boolean found = false;
+        System.out.println("Search results for title: '" + title + "'");
+        for (int i = 0; i < qtyOrdered; i++) {
+            if (itemsOrdered[i].isMatch(title)) {
+                System.out.println(itemsOrdered[i].toString());
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No DVDs found matching that title.");
+        }
+    }
 }

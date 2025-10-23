@@ -10,5 +10,12 @@ public class CartTest {
         DigitalVideoDisc dvd3 = new DigitalVideoDisc("Aladin","Animation", 18.99f);
         cart.addDigitalVideoDisc(dvd3);
         cart.printCart();
+        cart.searchByID("2");
+        cart.searchByID("10");
+        cart.searchByTitle("Star Wars");
+        cart.searchByTitle("The Lion King");
+        cart.searchByTitle("aladdin");
+        cart.searchByTitle("Parasite");
     }
 }
+
