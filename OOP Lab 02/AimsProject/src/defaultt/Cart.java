@@ -8,7 +8,6 @@ public class Cart {
     public int getQtyOrdered() {
 		return this.qtyOrdered;
 	}
-
     public void addDigitalVideoDisc(DigitalVideoDisc disc) {
         if (qtyOrdered >= MAX_NUMBERS_ORDERED) {
             System.out.println("The cart is already full.");
@@ -19,6 +18,41 @@ public class Cart {
             if (qtyOrdered == MAX_NUMBERS_ORDERED) {
                 System.out.println("The cart is now full.");
             }
+        }
+    }
+    public void addDigitalVideoDisc(DigitalVideoDisc[] dvdList) {
+        for (DigitalVideoDisc disc : dvdList) {
+            if (qtyOrdered >= MAX_NUMBERS_ORDERED) {
+                System.out.println("The cart is full. Cannot add more discs.");
+                return;
+            }
+            itemsOrdered[qtyOrdered] = disc;
+            qtyOrdered++;
+            System.out.println("Added disc: " + disc.getTitle());
+        }
+        System.out.println("All possible discs from the list have been added.");
+    }
+
+    public void addDigitalVideoDisc(DigitalVideoDisc disc1, DigitalVideoDisc disc2) {
+        if (qtyOrdered >= MAX_NUMBERS_ORDERED) {
+            System.out.println("The cart is full. Cannot add any more discs.");
+            return;
+        }
+
+        itemsOrdered[qtyOrdered] = disc1;
+        qtyOrdered++;
+        System.out.println("Added disc: " + disc1.getTitle());
+
+        if (qtyOrdered < MAX_NUMBERS_ORDERED) {
+            itemsOrdered[qtyOrdered] = disc2;
+            qtyOrdered++;
+            System.out.println("Added disc: " + disc2.getTitle());
+        } else {
+            System.out.println("The cart became full before adding the second disc.");
+        }
+
+        if (qtyOrdered == MAX_NUMBERS_ORDERED) {
+            System.out.println("The cart is now full.");
         }
     }
 
