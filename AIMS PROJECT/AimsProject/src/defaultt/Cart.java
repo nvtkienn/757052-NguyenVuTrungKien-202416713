@@ -2,8 +2,7 @@ package defaultt;
 
 public class Cart {
     public static final int MAX_NUMBERS_ORDERED = 20;
-    private DigitalVideoDisc itemsOrdered[] =
-            new DigitalVideoDisc[MAX_NUMBERS_ORDERED];
+    private DigitalVideoDisc itemsOrdered[] = new DigitalVideoDisc[MAX_NUMBERS_ORDERED];
     private int qtyOrdered = 0;
     public int getQtyOrdered() {
 		return this.qtyOrdered;
@@ -102,17 +101,16 @@ public class Cart {
     }
     
     public void printCart() {
+        System.out.println("***********************CART***********************");
+        System.out.println("Ordered Items:");
+        for (int i = 0; i < qtyOrdered; i++) {
+            // This line automatically calls the .toString() method of itemsOrdered[i]
+            System.out.println((i + 1) + ". " + itemsOrdered[i]); 
+        }
         if (qtyOrdered == 0) {
             System.out.println("The cart is empty.");
-        } else {
-            System.out.println("Ordered Items:");
-            for (int i = 0; i < qtyOrdered; i++) {
-                System.out.println((i + 1) + ". DVD - " + itemsOrdered[i].getTitle() +
-                        " - " + itemsOrdered[i].getCategory() +
-                        " - " + itemsOrdered[i].getDirector() +
-                        " - " + itemsOrdered[i].getLength() +
-                        ": " + itemsOrdered[i].getCost() + "$");
-            }
         }
-        System.out.println("Total cost: " + totalCost());    }
+        System.out.println("Total cost: " + totalCost() + "$");
+        System.out.println("***************************************************");
+    }
 }

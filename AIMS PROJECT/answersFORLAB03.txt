@@ -4,3 +4,6 @@ Question:
 Answer:
 - After we call the original swap(jungleDVD, cinderellaDVD), then the title of these two objects still remain the same because what we swap are the copies of the references, not the title of the original ones. JAVA follows the principle of pass-by-value, not pass-by-reference. So, inside the swap method, local variables o1 and o2 have been successfully swapped. But then the method ends, all its local variables (o1, o2, tmp) are destroyed.
 - After we call changeTitle(jungleDVD, cinderellaDVD.getTitle()), the title of the Jungle DVD changed because now we are using the copied reference to find the original object and change its internal data. The change is permanent and visible everywhere, so the title of the object that jungleDVD points to is now successfully changed.
+-----
+Question: Write a toString() method for the DigitalVideoDisc class. What should be the return type of this method? 
+Answer: The return type must be String because the method is to convert other types to String type.
