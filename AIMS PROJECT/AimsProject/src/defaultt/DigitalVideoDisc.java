@@ -80,4 +80,13 @@ public class DigitalVideoDisc {
                " - " + lengthStr + 
                ": " + this.cost + "$";
     }
+
+	public boolean isMatch(String title) {
+        // Handle null cases to prevent errors
+        if (this.title == null || title == null) {
+            return false;
+        }
+        // Use case-insensitive matching
+        return this.title.equalsIgnoreCase(title);
+    }
 }
