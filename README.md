@@ -6,4 +6,10 @@ Lab1: 10 <br/>
 Chú ý sau không cần push file .class, ...
 
 Lab2: 10 <br/>
+<<<<<<< HEAD
 Đầy đủ, tốt
+=======
+Đầy đủ, tốt <br/>
+
+
+>>>>>>> ecee13943e3b00873bb7919322d13236cc290680
