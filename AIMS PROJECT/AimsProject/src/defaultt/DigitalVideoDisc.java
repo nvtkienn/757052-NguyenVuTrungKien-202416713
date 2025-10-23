@@ -68,4 +68,16 @@ public class DigitalVideoDisc {
 	public void setTitle(String title) {
 		this.title = title;
 	}
+	@Override
+    public String toString() {
+        String categoryStr = (this.category != null) ? this.category : "N/A";
+        String directorStr = (this.director != null) ? this.director : "N/A";
+        String lengthStr = (this.length > 0) ? String.valueOf(this.length) : "N/A";
+
+        return "DVD - " + this.title + 
+               " - " + categoryStr + 
+               " - " + directorStr + 
+               " - " + lengthStr + 
+               ": " + this.cost + "$";
+    }
 }
