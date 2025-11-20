@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import hust.soict.dsai.aims.media.Media;
 
 public class Cart {
-        private ArrayList<Media> itemsOrdered = new ArrayList<Media>();
+    private ArrayList<Media> itemsOrdered = new ArrayList<Media>();
     public void addMedia(Media media) {
         if (!itemsOrdered.contains(media)) {
             itemsOrdered.add(media);

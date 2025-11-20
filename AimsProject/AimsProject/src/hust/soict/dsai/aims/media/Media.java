@@ -31,4 +31,19 @@ public abstract class Media {
     public void setCost(float cost) {
         this.cost = cost;
     }
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || !(o instanceof Media)) {
+            return false;
+        }
+        Media otherMedia = (Media) o;
+        if (this.title != null) {
+            return this.title.equals(otherMedia.title);
+        } else {
+            return otherMedia.title == null;
+        }
+    }
 }
