@@ -27,7 +27,6 @@ public class Store {
             System.out.println("The store is currently empty.");
         } else {
             for (int i = 0; i < itemsInStore.size(); i++) {
-                // Uses toString() method of the specific Media object (DVD, Book, or CD)
                 System.out.println((i + 1) + ". " + itemsInStore.get(i).toString());
             }
         }
