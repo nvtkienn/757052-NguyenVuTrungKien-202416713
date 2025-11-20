@@ -1,46 +1,36 @@
 package hust.soict.dsai.aims.store;
-import hust.soict.dsai.aims.media.DigitalVideoDisc;
+import java.util.ArrayList;
+import hust.soict.dsai.aims.media.Media;
+
 public class Store {
-    public static final int MAX_ITEMS_IN_STORE = 10000;
-    private DigitalVideoDisc itemsInStore[] = new DigitalVideoDisc[MAX_ITEMS_IN_STORE];
-    private int qtyInStore = 0;
-    public void addDVD(DigitalVideoDisc disc) {
-        if (qtyInStore >= MAX_ITEMS_IN_STORE) {
-            System.out.println("The store is full. Cannot add the disc: " + disc.getTitle());
+        private ArrayList<Media> itemsInStore = new ArrayList<Media>();
+    public void addMedia(Media media) {
+        if (!itemsInStore.contains(media)) {
+            itemsInStore.add(media);
+            System.out.println("The media has been added to the store: " + media.getTitle());
         } else {
-            itemsInStore[qtyInStore] = disc;
-            qtyInStore++;
-            System.out.println("Successfully added '" + disc.getTitle() + "' to the store.");
+            System.out.println("The media " + media.getTitle() + " is already in the store.");
         }
     }
-    public void removeDVD(DigitalVideoDisc disc) {
-        int index = -1;
-        for (int i = 0; i < qtyInStore; i++) {
-            if (itemsInStore[i] == disc) { 
-                index = i;
-                break;
-            }
-        }
-        if (index == -1) {
-            System.out.println("Error: Could not find the disc '" + disc.getTitle() + "' in the store.");
+    public void removeMedia(Media media) {
+        if (itemsInStore.contains(media)) {
+            itemsInStore.remove(media);
+            System.out.println("The media has been removed from the store: " + media.getTitle());
         } else {
-            for (int i = index; i < qtyInStore - 1; i++) {
-                itemsInStore[i] = itemsInStore[i + 1];
-            }
-            itemsInStore[qtyInStore - 1] = null;
-            qtyInStore--;
-            System.out.println("Successfully removed '" + disc.getTitle() + "' from the store.");
+            System.out.println("The media is not in the store.");
         }
     }
     public void printStore() {
-        if (qtyInStore == 0) {
+        System.out.println("***********************STORE***********************");
+        System.out.println("Items in Store:");
+        if (itemsInStore.size() == 0) {
             System.out.println("The store is currently empty.");
         } else {
-            for (int i = 0; i < qtyInStore; i++) {
-                System.out.println((i + 1) + ". " + itemsInStore[i].toString());
+            for (int i = 0; i < itemsInStore.size(); i++) {
+                // Uses toString() method of the specific Media object (DVD, Book, or CD)
+                System.out.println((i + 1) + ". " + itemsInStore.get(i).toString());
             }
         }
-
+        System.out.println("***************************************************");
     }
 }
-
