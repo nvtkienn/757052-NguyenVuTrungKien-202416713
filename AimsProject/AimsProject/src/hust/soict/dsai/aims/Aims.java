@@ -1,5 +1,5 @@
 package hust.soict.dsai.aims;
-import hust.soict.dsai.aims.disc.*;
+import hust.soict.dsai.aims.media.DigitalVideoDisc;
 import hust.soict.dsai.aims.cart.*;
 import java.util.Scanner;
 import java.util.ArrayList;
