@@ -112,7 +112,6 @@ public class Aims {
         String title = scanner.nextLine();
         Media media = store.searchMedia(title);
 
-        // Check validity of title
         if (media != null) {
             System.out.println(media.toString());
             mediaDetailsMenuLoop(media);
