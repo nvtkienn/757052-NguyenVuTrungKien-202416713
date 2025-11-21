@@ -1,5 +1,5 @@
 package hust.soict.dsai.aims.cart;
-
+import java.util.Collections;
 import java.util.ArrayList;
 import hust.soict.dsai.aims.media.Media;
 
@@ -66,5 +66,13 @@ public class Cart {
         if (!found) {
             System.out.println("No media found matching that title.");
         }
+    }
+    public void sortMediaByTitle() {
+        Collections.sort(itemsOrdered, Media.COMPARE_BY_TITLE_COST);
+        System.out.println("Cart sorted by title (then cost).");
+    }
+    public void sortMediaByCost() {
+        Collections.sort(itemsOrdered, Media.COMPARE_BY_COST_TITLE);
+        System.out.println("Cart sorted by cost (then title).");
     }
 }
