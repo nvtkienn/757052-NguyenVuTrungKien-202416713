@@ -1,6 +1,8 @@
 package hust.soict.dsai.aims.cart;
 import java.util.Collections;
 import java.util.ArrayList;
+
+import hust.soict.dsai.aims.media.DigitalVideoDisc;
 import hust.soict.dsai.aims.media.Media;
 
 public class Cart {
@@ -74,5 +76,25 @@ public class Cart {
     public void sortMediaByCost() {
         Collections.sort(itemsOrdered, Media.COMPARE_BY_COST_TITLE);
         System.out.println("Cart sorted by cost (then title).");
+    }
+    public Media searchMedia(String title) {
+        for (Media media : itemsOrdered) {
+            if (media.getTitle().equalsIgnoreCase(title)) {
+                return media;
+            }
+        }
+        return null;
+    }
+    public void emptyCart() {
+        itemsOrdered.clear();
+    }
+    public int numberDVDsInCart() {
+        int count = 0;
+        for (Media media : itemsOrdered) {
+            if (media instanceof DigitalVideoDisc) {
+                count++;
+            }
+        }
+        return count;
     }
 }
