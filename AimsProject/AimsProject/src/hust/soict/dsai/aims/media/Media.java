@@ -31,6 +31,11 @@ public abstract class Media {
     public void setCost(float cost) {
         this.cost = cost;
     }
+    public Media(String title, String category, float cost) {
+        this.setTitle(title);
+        this.setCategory(category);
+        this.setCost(cost);
+    }
     @Override
     public boolean equals(Object o) {
         if (this == o) {
