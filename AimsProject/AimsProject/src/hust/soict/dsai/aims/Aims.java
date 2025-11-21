@@ -27,7 +27,7 @@ public class Aims {
                 System.out.print("Enter the number of the DVD to add to cart: ");
                 int addChoice = scanner.nextInt();
                 if (addChoice > 0 && addChoice <= store.size()) {
-                    cart.addDigitalVideoDisc(store.get(addChoice - 1));
+                    cart.addMedia(store.get(addChoice - 1));
                 } else {
                     System.out.println("Invalid number.");
                 }
@@ -37,7 +37,7 @@ public class Aims {
                 if (cart.getQtyOrdered() > 0) { 
                     System.out.print("Enter the number of the DVD to remove from your cart: ");
                     int removeChoice = scanner.nextInt();
-                    cart.removeDVDbyNumber(removeChoice);
+                    cart.removeMedia(removeChoice);
                 }
                 break;
             case 3:
