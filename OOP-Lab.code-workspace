@@ -1,0 +1,18 @@
+{
+	"folders": [
+		{
+			"path": "GUIProject"
+		},
+		{
+			"path": "AimsProject"
+		},
+		{
+			"path": "OtherProjects"
+		}
+	],
+	"settings": {
+		"java.project.sourcePaths": [
+			"src"
+		]
+	}
+}

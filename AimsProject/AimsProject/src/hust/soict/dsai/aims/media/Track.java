@@ -31,4 +31,8 @@ public class Track implements Playable {
         boolean isLengthEqual = (this.length == otherTrack.length);
         return isTitleEqual && isLengthEqual;
     }
+    @Override 
+    public String getPlayInfo(){
+        return "";
+    }
 }

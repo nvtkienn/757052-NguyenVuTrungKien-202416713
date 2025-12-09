@@ -60,4 +60,8 @@ public class CompactDisc extends Disc implements Playable{
                " - " + this.getLength() +
                ": " + this.getCost() + "$";
     }
+    @Override 
+    public String getPlayInfo(){
+        return "";
+    }
 }
