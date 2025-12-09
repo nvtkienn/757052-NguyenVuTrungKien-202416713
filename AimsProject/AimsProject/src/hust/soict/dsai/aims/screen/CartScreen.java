@@ -39,11 +39,9 @@ public class CartScreen extends JFrame {
     }
 public static void main(String[] args) {
         Cart cart = new Cart();
-        
         cart.addMedia(new DigitalVideoDisc("The Lion King", "Animation", "Roger Allers", 87, 19.95f));
         cart.addMedia(new DigitalVideoDisc("Star Wars", "Science Fiction", "George Lucas", 87, 24.95f));
         cart.addMedia(new DigitalVideoDisc("Aladin", "Animation", 18.99f));
-
         new CartScreen(cart);
     }
 }
