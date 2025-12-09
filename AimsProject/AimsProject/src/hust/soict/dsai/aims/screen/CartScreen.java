@@ -1,5 +1,6 @@
 package hust.soict.dsai.aims.screen;
 import hust.soict.dsai.aims.cart.Cart;
+import hust.soict.dsai.aims.media.DigitalVideoDisc; 
 import java.io.IOException;
 import javax.swing.JFrame;
 import javafx.application.Platform;
@@ -14,6 +15,8 @@ public class CartScreen extends JFrame {
     public CartScreen(Cart cart) {
         super();
         this.cart = cart;
+
+
         JFXPanel fxPanel = new JFXPanel();
         this.add(fxPanel);
         this.setTitle("Cart");
@@ -33,5 +36,14 @@ public class CartScreen extends JFrame {
                 }
             }
         });
+    }
+public static void main(String[] args) {
+        Cart cart = new Cart();
+        
+        cart.addMedia(new DigitalVideoDisc("The Lion King", "Animation", "Roger Allers", 87, 19.95f));
+        cart.addMedia(new DigitalVideoDisc("Star Wars", "Science Fiction", "George Lucas", 87, 24.95f));
+        cart.addMedia(new DigitalVideoDisc("Aladin", "Animation", 18.99f));
+
+        new CartScreen(cart);
     }
 }

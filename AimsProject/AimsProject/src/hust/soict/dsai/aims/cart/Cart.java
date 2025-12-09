@@ -1,12 +1,15 @@
 package hust.soict.dsai.aims.cart;
 import java.util.Collections;
-import java.util.ArrayList;
-
 import hust.soict.dsai.aims.media.DigitalVideoDisc;
 import hust.soict.dsai.aims.media.Media;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 public class Cart {
-    private ArrayList<Media> itemsOrdered = new ArrayList<Media>();
+    private ObservableList<Media> itemsOrdered = FXCollections.observableArrayList();
+public ObservableList<Media> getItemsOrdered() {
+        return itemsOrdered;
+    }
     public void addMedia(Media media) {
         if (!itemsOrdered.contains(media)) {
             itemsOrdered.add(media);
