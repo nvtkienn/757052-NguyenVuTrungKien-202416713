@@ -46,9 +46,11 @@ public abstract class Media {
         if (this == o) {
             return true;
         }
+
         if (o == null || !(o instanceof Media)) {
             return false;
         }
+        
         Media otherMedia = (Media) o;
         if (this.getTitle() == null) {
             return otherMedia.getTitle() == null;
