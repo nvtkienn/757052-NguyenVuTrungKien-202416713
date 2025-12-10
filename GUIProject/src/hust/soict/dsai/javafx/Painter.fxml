@@ -34,10 +34,7 @@
                                         <ToggleGroup fx:id="toolsGroup" />
                                     </toggleGroup>
                                 </RadioButton>
-                                <RadioButton fx:id="eraserRadioButton"
-                                             mnemonicParsing="false"
-                                             text="Eraser"
-                                             toggleGroup="$toolsGroup" />
+                                <RadioButton fx:id="eraserRadioButton" mnemonicParsing="false" text="Eraser" toggleGroup="$toolsGroup" />
                             </children>
                         </VBox>
                     </content>
@@ -52,10 +49,7 @@
     </left>
 
     <center>
-        <Pane fx:id="drawingAreaPane"
-              onMouseDragged="#drawingAreaMouseDragged"
-              style="-fx-background-color: white;"
-              BorderPane.alignment="CENTER" />
+        <Pane fx:id="drawingAreaPane" onMouseDragged="#drawingAreaMouseDragged" style="-fx-background-color: white;" BorderPane.alignment="CENTER" />
     </center>
 
 </BorderPane>

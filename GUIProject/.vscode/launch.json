@@ -3,6 +3,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Painter",
+            "request": "launch",
+            "mainClass": "hust.soict.dsai.javafx.Painter",
+            "projectName": "GUIProject_543d4375"
+        },
+        {
+            "type": "java",
             "name": "Run Painter Correctly",
             "request": "launch",
             "mainClass": "hust.soict.dsai.javafx.Painter",
