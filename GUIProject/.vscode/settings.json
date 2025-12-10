@@ -1,0 +1,10 @@
+{
+    "java.project.sourcePaths": [
+        "src"
+    ],
+    "java.debug.settings.onBuildFailureProceed": true,
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar",
+        "/Users/ngkienn89/Desktop/VSC/2025.1/javafx-sdk-25.0.1/lib/**/*.jar"
+    ]
+}

@@ -1,0 +1,20 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Painter",
+            "request": "launch",
+            "mainClass": "hust.soict.dsai.javafx.Painter",
+            "projectName": "GUIProject_543d4375"
+        },
+        {
+            "type": "java",
+            "name": "Run Painter Correctly",
+            "request": "launch",
+            "mainClass": "hust.soict.dsai.javafx.Painter",
+            "projectName": "GUIProject",
+            "vmArgs": "--module-path \"/Users/ngkienn89/Desktop/VSC/2025.1/OOP/javafx-sdk-25.0.1/lib\" --add-modules javafx.controls,javafx.fxml,javafx.graphics"
+        }
+    ]
+}

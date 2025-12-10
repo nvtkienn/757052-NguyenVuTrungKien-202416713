@@ -1,6 +1,0 @@
-Question: 
-- If you create a constructor method to build a DVD by title then create a constructor method to build a DVD by category. Does JAVA allow you to do this? 
-Answer:
-- If the returning data types of category and title are the same (In this particular example, they are both String) then no, JAVA will not allow you to do this. The underlying reason why this happens is:
-+ JAVA allows a class to have multiple constructors. However, JAVA distinguishes between these constructors by relying on their method signature, which includes the number, type, and order of the parameters. If each constructor only requires one parameter and that parameter is "String", then when you try to create an object like new DVD("Blue Lock"), the compiler will not know if you are providing a title or a category. This results in a compile-time error.
-+ To fix this, the only way is to change one parameter to another data type; or in any constructor, you add one more parameter to make the signature different; or to use static factory methods.

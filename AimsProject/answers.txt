@@ -1,0 +1,5 @@
+Question: The Aims class must be updated to handle any exceptions generated when the play() methods are called. What happens when you don't update for them to catch?
+Answer:
+- If the play() method throws a checked exception, the Aims class will fail to compile. Java states that exceptions must be handled using a try - catch block or declared in the method signature using throws.
+- If the exception is an runtime exception, the code will compile, but the application will crash and terminate if the error occurs during execution.
+- Without exception handling, the program cannot recover from errors, leading to a poor user experience where the user sees a crash instead of a error message notifying them.
