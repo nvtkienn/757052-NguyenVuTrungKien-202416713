@@ -26,7 +26,6 @@ public class StoreScreen extends JFrame {
         setSize(1024,768);
     }
     public StoreScreen(Store store2) {
-        //TODO Auto-generated constructor stub
     }
     JPanel createNorth() {
         JPanel north = new JPanel();

@@ -1,5 +1,6 @@
 package hust.soict.dsai.aims.screen;
 import hust.soict.dsai.aims.cart.Cart;
+import hust.soict.dsai.aims.exception.LimitExceededException;
 import hust.soict.dsai.aims.media.DigitalVideoDisc; 
 import java.io.IOException;
 import javax.swing.JFrame;
@@ -37,7 +38,7 @@ public class CartScreen extends JFrame {
             }
         });
     }
-public static void main(String[] args) {
+public static void main(String[] args) throws LimitExceededException {
         Cart cart = new Cart();
         cart.addMedia(new DigitalVideoDisc("The Lion King", "Animation", "Roger Allers", 87, 19.95f));
         cart.addMedia(new DigitalVideoDisc("Star Wars", "Science Fiction", "George Lucas", 87, 24.95f));

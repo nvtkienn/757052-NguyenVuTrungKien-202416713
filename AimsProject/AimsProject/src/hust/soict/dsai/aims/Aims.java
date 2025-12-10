@@ -1,5 +1,7 @@
 package hust.soict.dsai.aims;
 import hust.soict.dsai.aims.cart.Cart;
+import hust.soict.dsai.aims.exception.LimitExceededException;
+import hust.soict.dsai.aims.exception.PlayerException;
 import hust.soict.dsai.aims.media.Book;
 import hust.soict.dsai.aims.media.CompactDisc;
 import hust.soict.dsai.aims.media.DigitalVideoDisc;
@@ -11,7 +13,7 @@ public class Aims {
     private static Store store = new Store();
     private static Cart cart = new Cart();
     private static Scanner scanner = new Scanner(System.in);
-    public static void main(String[] args) {
+    public static void main(String[] args) throws PlayerException, LimitExceededException {
         initStore(); 
         int choice;
         do {
@@ -79,7 +81,7 @@ public class Aims {
         System.out.println("--------------------------------");
         System.out.print("Please choose a number: 0-1-2-3-4-5: ");
     }
-    public static void storeMenuLoop() {
+    public static void storeMenuLoop() throws LimitExceededException, PlayerException {
         store.printStore();
         int choice;
         do {
@@ -107,7 +109,7 @@ public class Aims {
             }
         } while (choice != 0);
     }
-    public static void seeMediaDetails() {
+    public static void seeMediaDetails() throws LimitExceededException, PlayerException {
         System.out.print("Enter the title of the media: ");
         String title = scanner.nextLine();
         Media media = store.searchMedia(title);
@@ -119,7 +121,7 @@ public class Aims {
             System.out.println("Media not found.");
         }
     }
-    public static void mediaDetailsMenuLoop(Media media) {
+    public static void mediaDetailsMenuLoop(Media media) throws LimitExceededException, PlayerException {
         int choice;
         do {
             mediaDetailsMenu();
@@ -147,7 +149,7 @@ public class Aims {
             }
         } while (choice != 0);
     }
-    public static void addMediaToCartFromStore() {
+    public static void addMediaToCartFromStore() throws LimitExceededException {
         System.out.print("Enter the title of the media to add: ");
         String title = scanner.nextLine();
         Media media = store.searchMedia(title);
@@ -160,7 +162,7 @@ public class Aims {
             System.out.println("Media not found in store.");
         }
     }
-    public static void playMediaFromStore() {
+    public static void playMediaFromStore() throws PlayerException {
         System.out.print("Enter the title of the media to play: ");
         String title = scanner.nextLine();
         Media media = store.searchMedia(title);
@@ -200,7 +202,7 @@ public class Aims {
             }
         }
     }
-    public static void cartMenuLoop() {
+    public static void cartMenuLoop() throws PlayerException {
         cart.printCart();
         int choice;
         do {
@@ -272,7 +274,7 @@ public class Aims {
             System.out.println("Media not found in cart.");
         }
     }
-    public static void playMediaFromCart() {
+    public static void playMediaFromCart() throws PlayerException {
         System.out.print("Enter title to play: ");
         String title = scanner.nextLine();
         Media m = cart.searchMedia(title);

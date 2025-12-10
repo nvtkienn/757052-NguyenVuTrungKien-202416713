@@ -4,12 +4,16 @@ import hust.soict.dsai.aims.cart.Cart;
 import hust.soict.dsai.aims.media.Playable;
 import hust.soict.dsai.aims.media.Media;
 import javafx.beans.value.ObservableValue;
+import javafx.collections.ListChangeListener;
 import javafx.collections.transformation.FilteredList;
 import javafx.beans.value.ChangeListener;
+import hust.soict.dsai.aims.exception.PlayerException;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -39,6 +43,7 @@ public class CartScreenController {
     private RadioButton radioBtnFilterTitle;
     @FXML
     private ToggleGroup filterCategory;
+    private Label lblTotalCost;
     private FilteredList<Media> filteredData;
     public CartScreenController(Cart cart) {
         super();
@@ -69,8 +74,17 @@ public class CartScreenController {
                 showFilteredMedia(newValue);
             }
         });
+        cart.getItemsOrdered().addListener(new ListChangeListener<Media>() {
+            @Override
+            public void onChanged(Change<? extends Media> c) {
+                updateTotalCost();
+            }
+        });
     }
-    void showFilteredMedia(String keyword) {
+    private void updateTotalCost() {
+        lblTotalCost.setText(cart.totalCost() + " $");
+    }
+    private void showFilteredMedia(String keyword) {
         if (keyword == null || keyword.isEmpty()) {
             filteredData.setPredicate(media -> true);
             return;
@@ -88,7 +102,7 @@ public class CartScreenController {
             });
         }
     }
-    void updateButtonBar(Media media) {
+    private void updateButtonBar(Media media) {
         btnRemove.setVisible(true); 
         
         if (media instanceof Playable) {
@@ -98,12 +112,31 @@ public class CartScreenController {
         }
     }
     @FXML
-    void btnRemovePressed(ActionEvent event) {
+    private void btnPlayPressed(ActionEvent event) {
+        Media media = tblMedia.getSelectionModel().getSelectedItem();
+        try {
+            ((Playable) media).play();
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Playing Media");
+            alert.setHeaderText("Playing: " + media.getTitle());
+            alert.setContentText("Media is now playing...");
+            alert.showAndWait();
+            
+        } catch (PlayerException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error playing media");
+            alert.setHeaderText("Cannot play this media");
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
+        }
+    }
+    @FXML
+    private void btnRemovePressed(ActionEvent event) {
         Media media = tblMedia.getSelectionModel().getSelectedItem();
         cart.removeMedia(media); 
     }
     @FXML
-    void btnPlaceOrderPressed(ActionEvent event) {
+    private void btnPlaceOrderPressed(ActionEvent event) {
         System.out.println("Order placed");
         cart.getItemsOrdered().clear();
     }

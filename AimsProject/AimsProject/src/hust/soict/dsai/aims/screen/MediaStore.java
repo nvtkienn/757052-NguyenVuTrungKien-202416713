@@ -6,7 +6,8 @@ import hust.soict.dsai.aims.media.Media;
 import hust.soict.dsai.aims.media.Playable;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
+import hust.soict.dsai.aims.exception.PlayerException;
+import hust.soict.dsai.aims.exception.LimitExceededException;
 import javax.swing.*;
 import java.awt.*;
 
@@ -32,9 +33,12 @@ public class MediaStore extends JPanel {
         addBtn.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                cart.addMedia(media);
-                JOptionPane.showMessageDialog(null, 
-                    media.getTitle() + " has been added to the cart!");
+                try {
+                    cart.addMedia(media);
+                    JOptionPane.showMessageDialog(null, media.getTitle() + " has been added to cart");       
+                } catch (LimitExceededException ex) {
+                    JOptionPane.showMessageDialog(null, ex.getMessage(), "Cart is full", JOptionPane.ERROR_MESSAGE);
+                }
             }
         });
         container.add(addBtn);
@@ -44,28 +48,19 @@ public class MediaStore extends JPanel {
             playBtn.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
-                    JDialog dialog = new JDialog();
-                    dialog.setTitle("Playing Media");
-                    dialog.setSize(300, 200);
-                    dialog.setLocationRelativeTo(null); 
-
-                    JPanel panel = new JPanel();
-                    panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-                    
-                    JLabel labelTitle = new JLabel("Playing: " + media.getTitle());
-                    labelTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
-                    
-                    JLabel labelInfo = new JLabel("Media is now playing...");
-                    labelInfo.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-                    panel.add(Box.createVerticalGlue());
-                    panel.add(labelTitle);
-                    panel.add(Box.createRigidArea(new Dimension(0, 10)));
-                    panel.add(labelInfo);
-                    panel.add(Box.createVerticalGlue());
-
-                    dialog.add(panel);
-                    dialog.setVisible(true);
+                    try {
+                        ((Playable) media).play();
+                        
+                        JDialog playDialog = new JDialog();
+                        playDialog.setTitle("Playing Media");
+                        playDialog.setSize(300, 200);
+                        playDialog.setLayout(new FlowLayout());
+                        playDialog.add(new JLabel("Playing: " + media.getTitle()));
+                        playDialog.setVisible(true);
+                        
+                    } catch (PlayerException ex) {
+                        JOptionPane.showMessageDialog(null, ex.getMessage(), "Illegal Media Length", JOptionPane.ERROR_MESSAGE);
+                    }
                 }
             });
             container.add(playBtn);

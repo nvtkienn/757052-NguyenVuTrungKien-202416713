@@ -1,4 +1,7 @@
 package hust.soict.dsai.aims.media;
+
+import hust.soict.dsai.aims.exception.PlayerException;
+
 public class DigitalVideoDisc extends Disc implements Playable {
 	private String director;
 	private int length;
@@ -52,11 +55,7 @@ public class DigitalVideoDisc extends Disc implements Playable {
         String directorStr = (this.director != null) ? this.director : "N/A";
         String lengthStr = (this.length > 0) ? String.valueOf(this.length) : "N/A";
 
-        return "DVD - " + titleStr + 
-               " - " + categoryStr + 
-               " - " + directorStr + 
-               " - " + lengthStr + 
-               ": " + this.getCost() + "$";
+        return "DVD - " + titleStr +  " - " + categoryStr + " - " + directorStr + " - " + lengthStr + ": " + this.getCost() + "$";
     }
 	public boolean isMatch(String title) {
         if (this.getTitle() == null || title == null) {
@@ -65,10 +64,14 @@ public class DigitalVideoDisc extends Disc implements Playable {
         return this.getTitle().equalsIgnoreCase(title);
     }
 	@Override
-    public void play() {
-        System.out.println("Playing DVD: " + this.getTitle());
-        System.out.println("DVD length: " + this.getLength());
-    }
+    public void play() throws PlayerException {
+        if (this.getLength() > 0) {
+            System.out.println("Playing DVD: " + this.getTitle());
+            System.out.println("DVD length: " + this.getLength());
+        } else {
+            throw new PlayerException("DVD length is invalid");
+        }
+	}
 	@Override 
     public String getPlayInfo(){
         return "";

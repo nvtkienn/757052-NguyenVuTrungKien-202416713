@@ -1,5 +1,7 @@
 package hust.soict.dsai.aims.media;
 import java.util.ArrayList;
+import java.util.Iterator;
+import hust.soict.dsai.aims.exception.PlayerException;
 public class CompactDisc extends Disc implements Playable{
     private String artist;
     private ArrayList<Track> tracks;
@@ -45,20 +47,22 @@ public class CompactDisc extends Disc implements Playable{
         return sum;
     }
     @Override
-    public void play() {
-        System.out.println("Playing CD: " + this.getTitle());
-        System.out.println("CD length: " + this.getLength());
-        for (Track track : tracks) {
-            track.play();
+    public void play() throws PlayerException {
+        if (this.getLength() > 0) {
+            System.out.println("Playing CD: " + this.getTitle());
+            Iterator<Track> iter = tracks.iterator();
+            Track nextTrack;
+            while (iter.hasNext()) {
+                nextTrack = (Track) iter.next();
+                nextTrack.play();
+            }
+        } else {
+            throw new PlayerException("ERROR: CD length is invalid");
         }
     }
     @Override
     public String toString() {
-        return "CD - " + this.getTitle() +
-               " - " + this.getCategory() +
-               " - " + this.getArtist() +
-               " - " + this.getLength() +
-               ": " + this.getCost() + "$";
+        return "CD - " + this.getTitle() +" - " + this.getCategory() +" - " + this.getArtist() +" - " + this.getLength() +": " + this.getCost() + "$";
     }
     @Override 
     public String getPlayInfo(){

@@ -4,19 +4,24 @@ import hust.soict.dsai.aims.media.DigitalVideoDisc;
 import hust.soict.dsai.aims.media.Media;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import hust.soict.dsai.aims.exception.LimitExceededException;
 
 public class Cart {
     private ObservableList<Media> itemsOrdered = FXCollections.observableArrayList();
-public ObservableList<Media> getItemsOrdered() {
+    public static final int MAX_NUMBERS_ORDERED = 20;
+    public ObservableList<Media> getItemsOrdered() {
         return itemsOrdered;
-    }
-    public void addMedia(Media media) {
+        }
+    public void addMedia(Media media) throws LimitExceededException {
         if (!itemsOrdered.contains(media)) {
             itemsOrdered.add(media);
             System.out.println("The media has been added to the cart: " + media.getTitle());
         } else {
             System.out.println("The media " + media.getTitle() + " is already in the cart.");
         }
+        if (itemsOrdered.size() >= MAX_NUMBERS_ORDERED) {
+            throw new LimitExceededException("ERROR: The number of media has reached its limit (" + MAX_NUMBERS_ORDERED + ")");
+        } 
     }
     public void removeMedia(Media media) {
         if (itemsOrdered.contains(media)) {

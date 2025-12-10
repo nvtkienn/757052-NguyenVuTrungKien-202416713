@@ -31,8 +31,10 @@ public abstract class Media {
     public float getCost() {
         return cost;
     }
-    public void setCost(float cost) {
-        this.cost = cost;
+    public void setCost(float cost) throws IllegalArgumentException {
+        if (cost < 0) {
+            throw new IllegalArgumentException("Cost can't be negative");
+        }
     }
     public Media(String title, String category, float cost) {
         this.setTitle(title);
@@ -48,10 +50,9 @@ public abstract class Media {
             return false;
         }
         Media otherMedia = (Media) o;
-        if (this.title != null) {
-            return this.title.equals(otherMedia.title);
-        } else {
-            return otherMedia.title == null;
+        if (this.getTitle() == null) {
+            return otherMedia.getTitle() == null;
         }
+        return this.getTitle().equals(otherMedia.getTitle());
     }
 }
